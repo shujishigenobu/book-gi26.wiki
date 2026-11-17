@@ -5,3 +5,4 @@ Welcome to the book-gi26 wiki!
 Menu
 
 * [参考文献](References)
+* [ツール集](Software)

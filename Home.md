@@ -11,6 +11,7 @@ Menu
 * [正誤表](Errata)
 * [参考文献](References)
 * [ツール集](Software)
+* [環境構築](Setup)
 
 章別サポート
 

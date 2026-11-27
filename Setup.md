@@ -60,7 +60,7 @@ macOSはUNIX系OSを基盤としているため、標準搭載されている「
 
 具体的な手順は、筆者がオーガナイザーをつとめる基礎生物学研究所ゲノムインフォマティクス・トレーニングコース（GITC）の以下の教材を参照されたい。
 
-- [UNIX環境の構築（macOS編）― GITC講習資料（PDF、2025年7月改訂）](https://github.com/nibb-gitc/gitc2026sep-rnaseq/blob/main/documents/terminal.pdf)
+- [UNIX環境の構築（macOS編）― GITC講習資料（PDF、2025年7月改訂）](https://github.com/nibb-gitc/gitc2026sep-rnaseq/blob/main/documents/terminal.pdf?raw=true)
 
 ## Windows環境の構築（WSL）
 
@@ -70,6 +70,6 @@ WindowsはUNIX系OSではないが、Windows Subsystem for Linux（WSL）を利�
 
 WSLの導入、Ubuntuの初期設定、Windows Terminalの利用方法については、以下のGITC講習資料を参照されたい。
 
-- [UNIX環境の構築（Windows 11編）― GITC講習資料（PDF、2025年7月作成）](https://github.com/nibb-gitc/gitc2026sep-rnaseq/blob/main/documents/WSL_win11.pdf)
+- [UNIX環境の構築（Windows 11編）― GITC講習資料（PDF、2025年7月作成）](https://github.com/nibb-gitc/gitc2026sep-rnaseq/blob/main/documents/WSL_win11.pdf?raw=true)
 
 

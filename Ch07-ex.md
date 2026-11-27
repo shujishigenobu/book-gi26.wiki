@@ -75,6 +75,9 @@ L3     L   328381    0.9462179
 y.cpm.tmm <- cpm(y, normalized.lib.size=T)  
 write.table(y.cpm.tmm, file="cpm.tmm.txt", sep="\t", quote=F)  
 ```
+
+発現変動解析 (edgeR classic)
+
 ```R
 y <- estimateDisp(y)　# 負の二項分布の分散の推定
 y$common.dispersion   # 全遺伝子共通の分散を確認
@@ -90,5 +93,14 @@ de.tab <- de.sorted$table
 write.table(de.sorted$table, "de.txt", sep="\t", quote=F)
 ```
 
-発現変動解析 edgeR classic
+発現変動解析 (GLM)
+
+```R
+group <- factor(c("D", "D", "D", "L", "L", "L"))
+group <- relevel(group, ref="D")
+y2 <- DGEList(dat, group=group)
+keep <- filterByExpr(y2, group = y2$samples$group, min.total.count=3, min.count=1)
+y2 <- y2[keep, , keep.lib.sizes = TRUE]
+y2 <- calcNormFactors(y2, method = "TMM")
+```
 

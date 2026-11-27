@@ -34,6 +34,29 @@ salmon quant -i Athaliana_transcript_ref.salmon.idx \ # salmon インデック�
                -o salmon_out_D1 \                       # 出力ディレクトリ名
                -p 2  # 並列処理に使用するCPUコア数
 ```
+
+### （補足）シェルスクリプトによる一括実行［p.141］
+
+前述のように、各サンプルについて手動でコマンドを実行してもよいが、シェルスクリプトを利用すれば、複数サンプルの解析を一括して実行できる。作業の効率化に加え、ファイル名の入力間違いなどのヒューマンエラーを防ぐことにもつながる。
+
+以下の例では、`IlluminaReads` ディレクトリ内の `*_R1.fastq` に一致するFASTQファイルを順番に処理し、Salmonによる発現定量を実行する。
+
+各サンプルの解析結果は `salmon_サンプル名` ディレクトリに、実行ログは `run_salmon_サンプル名.log` に保存される。
+
+```bash
+for f in IlluminaReads/*_R1.fastq
+do
+    name=$(basename "$f" _R1.fastq)
+
+    salmon quant \
+        -i Athaliana_transcript_ref.salmon.idx \
+        -l A \
+        -r "$f" \
+        -o "salmon_${name}" \
+        > "run_salmon_${name}.log" 2>&1
+done
+```
+
 ```
 salmon quantmerge \
     --column numreads \

@@ -27,6 +27,20 @@ cch7_ex/
 salmon index -t Athaliana_transcript_ref.fasta -i Athaliana_transcript_ref.salmon.
 idx -k 31
 ```
+```
+salmon quant -i Athaliana_transcript_ref.salmon.idx \ # salmon インデックスのファイル名
+               -l A \                                   # ライブラリタイプ（A は自動推定）
+               -r IlluminaReads/D1_R1.fastq             # 入力リード
+               -o salmon_out_D1 \                       # 出力ディレクトリ名
+               -p 2  # 並列処理に使用するCPUコア数
+```
+```
+salmon quantmerge \
+    --column numreads \
+    -o salmon_quant.txt \
+    --quants salmon_out_D1 salmon_out_D2 salmon_out_D3 \
+             salmon_out_L1 salmon_out_L2 salmon_out_L3
+```
 
 ## 7.5.4. edgeR による発現変動解析
 

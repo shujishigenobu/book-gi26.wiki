@@ -256,6 +256,8 @@ $ ruby gaf2gmt.rb tair.gaf > go2gene.gmt
 
 R 側では clusterProfiler::read.gmt() で取り込める。
 
+オンラインコンテンツの補足説明ここまで。以下、本文 p.147へ続く。
+
 GMT形式ファイルの読み込み
 
 ```R

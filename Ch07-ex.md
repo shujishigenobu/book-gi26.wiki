@@ -75,3 +75,20 @@ L3     L   328381    0.9462179
 y.cpm.tmm <- cpm(y, normalized.lib.size=T)  
 write.table(y.cpm.tmm, file="cpm.tmm.txt", sep="\t", quote=F)  
 ```
+```R
+y <- estimateDisp(y)　# 負の二項分布の分散の推定
+y$common.dispersion   # 全遺伝子共通の分散を確認
+summary(y$tagwise.dispersion)  # 遺伝子ごとの分散の要約統計量を確認
+
+de <- exactTest(y, pair=c("D", "L"))    # ２群間比較の検定
+topTags(de)                             # 上位遺伝子の表示
+
+```
+```R
+de.sorted <- topTags(de, n=nrow(de$table))　# 全遺伝子の結果を取得
+de.tab <- de.sorted$table 
+write.table(de.sorted$table, "de.txt", sep="\t", quote=F)
+```
+
+発現変動解析 edgeR classic
+

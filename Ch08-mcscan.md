@@ -43,3 +43,18 @@ MCScanxData/
 ├── BS168-natto.blast
 ├── BS168-natto.gff
 ```
+
+## MCScanXによるシンテニーブロック検出と可視化
+
+MCScanX コマンドを実行する。
+
+```
+MCScanX MCScanxData/BS168-natto
+```
+
+結果は、BS168-natto.collinearity というファイルとBS168-natto.html というディレクトリに保存される。これらのファイルには、検出されたシンテニーブロックの情報が含まれている。
+
+## SynVisio によるシンテニー可視化
+
+SynVisioは、MCScanXの出力結果を可視化するためのツールであり、シンテニーブロックの関係を直感的に理解できるようにする。Webアプリケーションとして提供されている（https://synvisio.github.io/#/）。coliniearityファイルとGFFファイルをアップロードする。出力例は以下の通り。
+

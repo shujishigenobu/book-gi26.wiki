@@ -171,3 +171,39 @@ abline(v = c(-1, 1), lty = 2)
 abline(h = -log10(0.01), lty = 2)     
 ```
 
+MDSプロット
+
+```R
+plotMDS(y, col=c(as.numeric(y$samples$group)))
+```
+
+上位DEGの確認
+
+```R
+y.cpm.tmm["AT1G29920.1",]
+```
+
+```R
+library(ggplot2)
+
+# 発現値を抽出
+gene_id <- "AT1G29920.1"
+expr <- y.cpm.tmm[gene_id, ]
+
+# サンプル情報をデータフレームにまとめる
+df <- data.frame(
+  Sample = names(expr),
+  Expression = as.numeric(expr) + 1, # CPMに1を加えて対数変換に備える
+  Group = c("D", "D", "D", "L", "L", "L")
+)
+
+# 箱ひげ図 + 散布図
+ggplot(df, aes(x = Group, y = Expression, color = Group)) +
+  geom_boxplot(outlier.shape = NA, alpha = 0.3) +
+  geom_jitter(width = 0.1, size = 3, alpha = 0.8) +
+  scale_y_log10() +   
+  labs(title = gene_id,
+       y = "CPM + 1 (TMM normalized, log10 scale)") +
+  theme_minimal(base_size = 14) +
+  theme(legend.position = "none")
+```

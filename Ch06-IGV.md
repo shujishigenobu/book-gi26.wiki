@@ -1,5 +1,5 @@
 # IGVのインストール
 
-IGVの公式ホームページ(https://igv.org/doc/desktop/)に従う。
+IGV（Integrative Genomics Viewer）のインストールについては、[公式ドキュメント](https://igv.org/doc/desktop/)を参照されたい。
 
-[QuickStart](https://igv.org/doc/desktop/#QuickStart/) のページにインストール法と設定について詳述されている。
+[Quick Start](https://igv.org/doc/desktop/QuickStart/) には、インストール方法から基本的な設定・操作まで解説されている。

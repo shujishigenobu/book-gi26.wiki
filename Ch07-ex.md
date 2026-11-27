@@ -212,7 +212,49 @@ GOエンリッチメント解析
 
 GOアノテーションデータの準備
 
-[工事中] GAF形式のアノテーションファイルからGMT形式への変換（オンラインサポートコンテンツ）
+### GAF形式のアノテーションファイルからGMT形式への変換（オンラインサポートコンテンツ）
+
+GO 解析には、遺伝子と GO タームの対応表が必要である。モデル植物のシロイヌナズナの場合、Bioconductor の org.At.tair.db パッケージを利用すれば遺伝子と GO タームの対応が整備済みであり、そのまま利用できる。しかし、本書ではより汎用的な方法として、非モデル生物にも対応できる GO アノテーションデータの準備法を紹介する。
+
+clusterProfiler では、遺伝子と GO タームの対応表を TERM2GENE という形式のデータフレームとして与える必要がある。TERM2GENE は2列のテーブルで、1列目に GO ターム ID、2列目に遺伝子 ID を記載する。さらに clusterProfiler には、GMT 形式ファイルを読み込んで TERM2GENE に変換する機能（read.gmt()）が備わっている。
+
+GMT 形式（Gene Matrix Transposed）とは gene set を記録する一般的な形式であり、1行が1つの gene set に対応する。1列目にセット名（ここでは GO ID）、2列目に説明文、3列目以降に遺伝子 ID をタブ区切りで列挙する。[(https://docs.gsea-msigdb.org/#GSEA/Data_Formats/#gmt-gene-matrix-transposed-file-format-gmt)]
+
+一方、GAF 形式（Gene Annotation File）は GO コンソーシアムから提供されている標準的なアノテーション形式であり、1行が1つのアノテーションに対応し、遺伝子 ID、GO ターム ID、エビデンスコードなどがタブ区切りで記録されている。
+
+そこで、汎用性を重視して、まず GAF 形式のファイルを GMT 形式に変換し、それを clusterProfiler で読み込む手順を紹介する。
+
+Gene Ontology コンソーシアムに遺伝子とGOタームの対応表がGAF形式で公開されている。以下のURLから、シロイヌナズナのアノテーションファイルをダウンロードする。
+
+https://current.geneontology.org/products/pages/downloads.html
+
+ファイル名：tair.gaf
+
+GAFファイルを、clusterProfilerで扱えるGMT形式に変換する。以下にRubyスクリプトの例を示す。
+
+```ruby
+# gaf2gmt.rb
+# GAF形式のファイルをGMT形式に変換するスクリプト
+gene2gos = Hash.new { |h,k| h[k] = [] }
+ARGF.each_line do |line|
+  next if line.start_with?('!')
+  f = line.chomp.split("\t")
+  gene = f[1]          # DB Object ID（TAIR: ATxGxxxxx）
+  go   = f[4]          # GO:0000000
+  gene2gos[gene] << go
+end
+
+go2genes = Hash.new { |h,k| h[k] = [] }
+gene2gos.each { |g,gos| gos.uniq.each { |go| go2genes[go] << g } }
+
+go2genes.each { |go, genes| puts [go, genes.size, genes.sort.uniq.join("\t")].join("\t") }
+```
+
+```bash
+$ ruby gaf2gmt.rb tair.gaf > go2gene.gmt
+```
+
+R 側では clusterProfiler::read.gmt() で取り込める。
 
 GMT形式ファイルの読み込み
 

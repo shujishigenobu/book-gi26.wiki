@@ -50,3 +50,26 @@ sudo apt upgrade
 ```
 
 以上で、ゲノム解析用ソフトウェアを導入するための基本的なLinux環境が整う。
+
+
+## macOS環境の構築
+
+macOSはUNIX系OSを基盤としているため、標準搭載されている「ターミナル」アプリケーションからUNIXコマンドを実行できる。したがって、Linuxを別途インストールしなくても、本書の解析演習の多くを実行できる。
+
+ただし、ゲノム解析で使用するソフトウェアの多くはmacOSに標準ではインストールされていない。そのため、Xcode Command Line Toolsやパッケージ管理システムHomebrewなどを導入し、必要な解析ソフトウェアをインストールできる環境を整える必要がある。
+
+具体的な手順は、筆者が主宰するゲノムインフォマティクス・トレーニングコース（GITC）の以下の教材を参照されたい。
+
+- [UNIX環境の構築（macOS編）― GITC講習資料（PDF、2025年7月改訂）](PDF_URL_MACOS)
+
+## Windows環境の構築（WSL）
+
+WindowsはUNIX系OSではないが、Windows Subsystem for Linux（WSL）を利用することで、Windows上にLinux環境を構築できる。WSLではUbuntuなどのLinuxディストリビューションを実行でき、Linux向けのゲノム解析ソフトウェアを利用することが可能である。
+
+本書では、Windows 11上にWSLを導入し、Ubuntu 24.04 LTSを利用する方法を推奨する。これにより、Linux専用のPCを用意することなく、本書で紹介するコマンドライン解析を実行できる。
+
+WSLの導入、Ubuntuの初期設定、Windows Terminalの利用方法については、以下のGITC講習資料を参照されたい。
+
+- [UNIX環境の構築（Windows 11編）― GITC講習資料（PDF、2025年7月作成）](PDF_URL_WINDOWS)
+
+

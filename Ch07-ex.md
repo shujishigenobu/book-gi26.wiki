@@ -44,3 +44,34 @@ salmon quantmerge \
 
 ## 7.5.4. edgeR による発現変動解析
 
+```R
+library(edgeR)  
+
+dat <- read.delim("salmon_quant.txt",  row.names=1)  
+colnames(dat) <- c("D1", "D2", "D3", "L1", "L2", "L3")
+```
+
+```R
+category <- c("D", "D", "D", "L", "L", "L")  
+y <- DGEList(dat, group=category)  
+
+keep <- filterByExpr(y, group = y$samples$group, min.total.count=3, min.count=1)
+y <- y[keep, , keep.lib.sizes = TRUE]  
+```
+正規化
+```
+> y <- calcNormFactors(y, method = "TMM")
+> y$samples                                  
+   group lib.size norm.factors  
+D1     D   232200    1.0893989  
+D2     D   211877    1.0862693  
+D3     D   237463    1.0644724  
+L1     L   362196    0.9139904  
+L2     L   316769    0.9179276  
+L3     L   328381    0.9462179
+
+```
+```R
+y.cpm.tmm <- cpm(y, normalized.lib.size=T)  
+write.table(y.cpm.tmm, file="cpm.tmm.txt", sep="\t", quote=F)  
+```

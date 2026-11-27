@@ -62,3 +62,5 @@ SynVisioは、MCScanXの出力結果を可視化するためのツールであ�
 
 coliniearityファイルとGFFファイルをアップロードする。出力例は以下の通り。
 
+![alt](url)
+![図3.1](https://github.com/shujishigenobu/book-gi26/blob/main/wiki_figures/synvisio-export.png?raw=true)

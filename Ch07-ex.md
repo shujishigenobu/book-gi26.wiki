@@ -211,3 +211,53 @@ ggplot(df, aes(x = Group, y = Expression, color = Group)) +
 GOエンリッチメント解析
 
 GOアノテーションデータの準備
+
+[工事中] GAF形式のアノテーションファイルからGMT形式への変換（オンラインサポートコンテンツ）
+
+GMT形式ファイルの読み込み
+
+```R
+library(clusterProfiler)
+library(GO.db)
+
+go2gene <- read.gmt("tair.gaf.gmt") # GMT形式のGOアノテーションデータの読み込み
+go2gene.expand <- buildGOmap(go2gene) # GOの階層構造を考慮して拡張
+
+#GOタームの名称と分類の取得　(ONTLOGY: BP, MF, CC)
+gonames <- AnnotationDbi::select(GO.db, keys=keys(GO.db), columns=c("TERM", "ONTOLOGY")) 
+
+# Biological Process (BP) のみを対象にする場合
+gonames.bp <- subset(gonames, ONTOLOGY=="BP") 
+go2gene.expand.bp <- subset(go2gene.expand, term %in% gonames.bp$GOID) 
+
+```
+
+ORA
+```R
+upreg <- subset(de.tab, logFC >= 1.0 & FDR < 0.01)
+upregGenes <- rownames(upreg) 
+upregGenes2 <- sub("\\.\\d+$", "", upregGenes) # GeneIDの末尾のtranscriptバージョン番号を削除
+bg.genes <- sub("\\.\\d+$", "", rownames(D))   # 背景遺伝子リストの準備
+
+upreg.bp.fisher <- enricher(gene=upregGenes2, 
+                            universe=bg.genes, 
+                            TERM2GENE=go2gene.expand.bp, TERM2NAME=gonames, 
+                            minGSSize = 10, maxGSSize = 200)
+dotplot(upreg.bp.fisher, showCategory=12)
+```
+
+GSEA
+```R
+# FDR値にもとづくスコア: FDR値の対数に符号を付与することによって、発現変動の方向性を考慮
+expScore <- sign(de.tab$logFC) * log(de.tab$FDR) * (-1) 
+
+names(expScore) <- sub("\\.\\d+$", "", rownames(de.tab))
+expScore <- expScore[is.finite(expScore)] # 欠損値や無限大を除去
+expScore.sort <- sort(expScore, decreasing=T)
+fdr.bp.gsea <- GSEA(geneList=expScore.sort,
+                    TERM2GENE=go2gene.expand.bp, TERM2NAME=gonames, 
+                    minGSSize = 5, maxGSSize = 100, 
+                    pAdjustMethod="none", pvalueCutoff=0.05)
+ridgeplot(fdr.bp.gsea, showCategory=20)
+gseaplot(fdr.bp.gsea, geneSetID=1)
+```

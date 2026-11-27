@@ -114,3 +114,60 @@ rownames(design) <- colnames(y2)
 design
 ```
 
+負の二項分布にもとづき分散を推定する。
+
+```R
+y2 <- estimateDisp(y2, design, robust=TRUE)
+y2$common.dispersion
+
+summary(y2$tagwise.dispersion)
+```
+
+GLMの当てはめを行い、L vs D の比較を行う。glmQLFit()関数を使う。
+
+```R
+fit <- glmQLFit(y2, design)
+head(fit$coefficients)
+```
+
+```R
+contrast_LD <- makeContrasts(groupL - groupD, levels=design)
+qlf <- glmQLFTest(fit, contrast=contrast_LD)
+topTags(qlf)
+```
+
+結果を保存
+```R
+tab <- topTags(qlf, n=nrow(qlf$table))
+write.table(tab$table, "qlf.treat.txt", sep="\t", quote=F)
+```
+
+DEG の抽出と可視化
+
+```R
+detags <- decideTests(de, p.value=0.01, lfc=1))  
+summary(detags)
+```
+
+MAプロット
+```R
+de.names <- row.names(y[decideTests(de, p.value=0.01, lfc=1) !=0, ])
+plotSmear(y, de.tags=de.names)
+abline(h=c(-1, 1), col="blue", lty=2)
+```
+
+ボルケーノプロット
+```R
+results <- de.sorted$table
+col.base <- rgb(0, 0, 0, alpha = 0.3)
+plot(results$logFC, -log10(results$FDR),
+     pch = 20, cex = 0.6, col = col.base, 
+     xlab = "log2 Fold Change", ylab = "-log10 FDR", main = "Volcano Plot")
+
+# 有意遺伝子をハイライト
+sig <- results$FDR < 0.01 & abs(results$logFC) > 1
+points(results$logFC[sig], -log10(results$FDR[sig]), pch = 20, cex = 0.6, col = "red")
+abline(v = c(-1, 1), lty = 2)         
+abline(h = -log10(0.01), lty = 2)     
+```
+

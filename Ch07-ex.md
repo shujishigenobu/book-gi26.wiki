@@ -104,3 +104,13 @@ y2 <- y2[keep, , keep.lib.sizes = TRUE]
 y2 <- calcNormFactors(y2, method = "TMM")
 ```
 
+
+次に、デザインマトリクスを定義する。ここでは切片なしのモデルを指定するため、model.matrix(0 ~ group) とする。
+
+```R
+design <- model.matrix(~0 + group)  
+rownames(design) <- colnames(y2)  
+
+design
+```
+

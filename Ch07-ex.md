@@ -1,10 +1,10 @@
 # 7.5 実践演習：RNA-seq データ解析
 
-## 入力データ
-
 (p.138-148)
 
-### 入力データ
+## 7.5.1. 実験デザインとパイプラインの概要
+
+## 7.5.2. データセット
 
 * https://github.com/shujishigenobu/book-gi26/releases/download/ch07-data-v1.0/cch7_ex.tar.gz
 
@@ -21,4 +21,12 @@ cch7_ex/
     ├── L2_R1.fastq
     └── L3_R1.fastq
 ```
+## 7.5.3. Salmon による発現量推定
+
+```
+salmon index -t Athaliana_transcript_ref.fasta -i Athaliana_transcript_ref.salmon.
+idx -k 31
+```
+
+## 7.5.4. edgeR による発現変動解析
 

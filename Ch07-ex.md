@@ -207,3 +207,7 @@ ggplot(df, aes(x = Group, y = Expression, color = Group)) +
   theme_minimal(base_size = 14) +
   theme(legend.position = "none")
 ```
+
+GOエンリッチメント解析
+
+GOアノテーションデータの準備

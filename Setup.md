@@ -58,9 +58,9 @@ macOSはUNIX系OSを基盤としているため、標準搭載されている「
 
 ただし、ゲノム解析で使用するソフトウェアの多くはmacOSに標準ではインストールされていない。そのため、Xcode Command Line Toolsやパッケージ管理システムHomebrewなどを導入し、必要な解析ソフトウェアをインストールできる環境を整える必要がある。
 
-具体的な手順は、筆者が主宰するゲノムインフォマティクス・トレーニングコース（GITC）の以下の教材を参照されたい。
+具体的な手順は、筆者がオーガナイザーをつとめる基礎生物学研究所ゲノムインフォマティクス・トレーニングコース（GITC）の以下の教材を参照されたい。
 
-- [UNIX環境の構築（macOS編）― GITC講習資料（PDF、2025年7月改訂）](PDF_URL_MACOS)
+- [UNIX環境の構築（macOS編）― GITC講習資料（PDF、2025年7月改訂）](https://github.com/nibb-gitc/gitc2026sep-rnaseq/blob/main/documents/terminal.pdf)
 
 ## Windows環境の構築（WSL）
 
@@ -70,6 +70,6 @@ WindowsはUNIX系OSではないが、Windows Subsystem for Linux（WSL）を利�
 
 WSLの導入、Ubuntuの初期設定、Windows Terminalの利用方法については、以下のGITC講習資料を参照されたい。
 
-- [UNIX環境の構築（Windows 11編）― GITC講習資料（PDF、2025年7月作成）](PDF_URL_WINDOWS)
+- [UNIX環境の構築（Windows 11編）― GITC講習資料（PDF、2025年7月作成）](https://github.com/nibb-gitc/gitc2026sep-rnaseq/blob/main/documents/WSL_win11.pdf)
 
 

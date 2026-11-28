@@ -1,4 +1,3 @@
-# 環境構築：ソフトウェア
 
 ## 解析ソフトウェアのインストール
 
@@ -37,11 +36,13 @@ conda config --set channel_priority strict
 
 RNA-seq解析ソフトウェアSalmonを例として、独立した解析環境を作成する。
 
-まず、`salmon-env`という名前の環境を新規作成し、Salmonをインストールする。
+まず、`salmon-env`という名前の環境を新規作成し、Salmonをインストールする。ここでは、バージョン1.10.3を指定する。
 
 ```bash
-conda create -n salmon-env salmon
+conda create -n salmon-env salmon=1.10.3
 ```
+
+`パッケージ名=バージョン番号`の形式で指定することで、特定のバージョンをインストールできる。バージョン指定を省略した場合は、依存関係などの条件を満たすバージョンが選択される。
 
 作成した環境を有効化する。
 
@@ -49,7 +50,7 @@ conda create -n salmon-env salmon
 conda activate salmon-env
 ```
 
-Salmonが利用可能になったことを確認する。
+Salmonが利用可能になったことと、そのバージョンを確認する。
 
 ```bash
 salmon --version
@@ -66,3 +67,26 @@ conda deactivate
 以上が基本的な環境構築の流れである。各章の演習では、使用するソフトウェアに応じた具体的な環境構築手順を示す。
 
 なお、Conda / Biocondaで提供されていないソフトウェアについては、公式のインストール方法などを個別に紹介する。
+
+### Biocondaでのパッケージの探し方
+
+Biocondaで目的のソフトウェアが提供されているかどうかは、以下のWebサイトで検索できる。
+
+- [Bioconda パッケージ一覧](https://bioconda.github.io/recipes.html)
+- [Anaconda.org（Bioconda）](https://anaconda.org/bioconda)
+
+パッケージのページでは、ソフトウェアの概要、利用可能なバージョン、対応OS、インストール方法などを確認できる。
+
+例えば、Salmonのパッケージ情報は以下のページで確認できる。
+
+- [Bioconda: Salmon](https://bioconda.github.io/recipes/salmon/README.html)
+
+また、ターミナルからパッケージを検索することもできる。
+
+```bash
+conda search -c bioconda salmon
+```
+
+このコマンドでは、Biocondaで提供されるSalmonのバージョンやビルド情報を確認できる。
+
+解析ソフトウェアをインストールする際には、利用可能なバージョンと対応プラットフォームを確認することを推奨する。

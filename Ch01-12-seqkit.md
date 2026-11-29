@@ -2,4 +2,4 @@
 
 (p.6-) 本書の 1.2 配列操作の練習　のセクションを、実際に手を動かしながら体験してみよう。このセクションでは、特段の環境構築は不要で、一般的なウェブブラウザさえあれば良い。以下のURLをクリックしてみよう。
 
-    https://sandbox.bio/github/shujishigenobu/book-gi26
+* https://sandbox.bio/github/shujishigenobu/book-gi26

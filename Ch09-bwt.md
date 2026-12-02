@@ -17,13 +17,10 @@ BWTは、文字列S$のすべての循環シフト（回転）を並べ、それ
 
 [^1]: 実装上はBWMのような巨大行列を実際に作ることはほとんどなく、接尾辞配列などを用いてBWTを直接計算する。
 
-```{figure} images/bwt/bwt.png
-:figwidth: 400
+![図9-S1](https://github.com/shujishigenobu/book-gi26/blob/main/wiki_figures/bwt.png?raw=true)
 
-:bwt.png
+図9-S1 Burrow-Wheeler 変換の概要。 元配列の循環シフトをすべて作成し、辞書順に並べたものが Burrows–Wheeler matrix である。F は各行の先頭文字からなる列（first column）、L は末尾文字からなる列（last column）を示す。L 列を上から読み出した文字列が Burrows–Wheeler変換（BWT）後の配列となる。
 
-図 bw-1 Burrow-Wheeler 変換の概要。 元配列の循環シフトをすべて作成し、辞書順に並べたものが Burrows–Wheeler matrix である。F は各行の先頭文字からなる列（first column）、L は末尾文字からなる列（last column）を示す。L 列を上から読み出した文字列が Burrows–Wheeler変換（BWT）後の配列となる。
-```
 
 ## 逆変換とLFマッピング
 
@@ -35,13 +32,10 @@ BWT 配列は BWM の L列である。F列はBWT配列を辞書順にソート�
 
 具体的には、L列をF列より前に、つまり先頭列へ移動する。この新しくできた行列を辞書式順序でソートすると、先頭行は当初のF列と同一になる。そうすると不明だった最終列がL列と同じ文字列になることから復元できる。この操作を繰り返すことで、BWM全体が復元される。最終的に、終端記号$が含まれる行が元の文字列S\$となる。
 
-```{figure} images/bwt/bwt2.png
-:figwidth: 400
+![図9-S2](https://github.com/shujishigenobu/book-gi26/blob/main/wiki_figures/bwt2.png?raw=true)
 
-:bwt2.png
+図9-S2 Burrow-Wheeler 変換の直感的な逆変換
 
-図 bw-2 Burrow-Wheeler 変換の直感的な逆変換
-```
 
 ただし、この方法はソート操作を何度も行う必要があり、文字列が長くなると計算量が大きくなり非効率である。
 

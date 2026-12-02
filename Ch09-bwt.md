@@ -103,7 +103,7 @@ LFマッピングの本質的な意味は、「元の文字列を1文字ずつ�
 
 ![図9-S4](https://github.com/shujishigenobu/book-gi26/blob/main/wiki_figures/bwt4.png?raw=true)
 図9-S4 LFマッピングによる逆変換と元の文字列復元
-```
+
 
 ## FM-indexによるパターン検索
 
@@ -146,6 +146,7 @@ ep = C[A] + Occ(A, ep) = 1 + Occ(A, 7) = 1 + 3 = 4
 sp < ep なのでパターン一致は存在する。ep−sp=1 なので一致は1箇所である（図 bw-5）。
 
 ![図9-S5](https://github.com/shujishigenobu/book-gi26/blob/main/wiki_figures/bwt5.png?raw=true)
+
 図9-S5 FM indexによるパターン検索
 
 

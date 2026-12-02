@@ -87,3 +87,78 @@ library(ggplot2)
 パッケージのインストールは通常、一度行えばよい。一方、`library()` による読み込みは、Rを新たに起動した際に必要となる。
 
 バイオインフォマティクス関連のRパッケージには、[Bioconductor](https://bioconductor.org/)から提供されるものも多い。これらのインストール方法については、各章の演習で必要に応じて解説する。
+
+
+# Linux環境へのRのインストール
+
+本書では、Linux環境では、Condaを利用してRをインストールすることを推奨する。
+
+Condaを利用することで、R本体と関連パッケージをまとめて管理できる。また、解析ごとに独立した環境（environment）を作成できるため、異なる解析で使用するRやパッケージのバージョンが競合することを防げる。
+
+Conda / Biocondaの導入方法と基本的な使い方については、[環境構築（Setup）](Setup)を参照されたい。
+
+## R環境の作成
+
+以下のコマンドで、`r-env`という名前のConda環境を新規作成し、Rをインストールする。
+
+```bash
+conda create -n r-env -c conda-forge r-base=4.5
+```
+
+ここでは、Rのバージョン4.5系を指定している。特定のバージョンを指定することで、解析環境の再現性を高めることができる。
+
+作成した環境を有効化する。
+
+```bash
+conda activate r-env
+```
+
+Rを起動する。
+
+```bash
+R
+```
+
+Rのコンソールが起動したら、以下のコマンドでバージョンを確認する。
+
+```r
+R.version.string
+```
+
+Rを終了するには、以下を実行する。
+
+```r
+q()
+```
+
+Rを終了した後、Conda環境から抜けるには以下を実行する。
+
+```bash
+conda deactivate
+```
+
+## Rパッケージのインストール
+
+Conda環境では、CRANのパッケージを`r-`、Bioconductorのパッケージを`bioconductor-`という接頭辞付きの名前でインストールできる。
+
+例えば、`ggplot2`をインストールするには、以下を実行する。
+
+```bash
+conda activate r-env
+conda install -c conda-forge r-ggplot2
+```
+
+Bioconductorの`edgeR`をインストールする場合は、以下のようにする。
+
+```bash
+conda install -c bioconda bioconductor-edger
+```
+
+Rのコンソールからは、通常のRパッケージと同様に読み込むことができる。
+
+```r
+library(ggplot2)
+library(edgeR)
+```
+
+なお、本書では、解析単位ごとに独立したConda環境を作成する方針としている。実際の演習では、必要なRパッケージを含む環境を個別に作成する方法を示す。

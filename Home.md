@@ -21,7 +21,7 @@ Menu
 * [正誤表](Errata)
 * [参考文献](References)
 * [ツール集](Software)
-* [環境構築:OS](Setup) | [環境構築：ソフトウェア](Setup-2)
+* [環境構築:OS](Setup) | [環境構築：ソフトウェア](Setup-2) | [環境構築:R](Setup-R)
 
 章別サポート
 

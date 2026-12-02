@@ -66,19 +66,19 @@ TAGATAの例では、辞書順が $ < A < C < G < T であることを考慮す�
 *	C[G]=4（\$1 + A3 + C0）
 *	C[T]=5（$1 + A3 + C0 + G1）
 
-となる（図 bw-3）。例えば、LF(5)を計算してみよう。L列のi=5の文字はA、C[A]=1であり、Occ(A, 5) = 2 (L[0..4]の中にAが2回）なので、
+となる（図9-S3）。
+
+![図9-S3](https://github.com/shujishigenobu/book-gi26/blob/main/wiki_figures/bwt3.png?raw=true)
+図9-3: LFマッピング
+
+
+
+例えば、LF(5)を計算してみよう。L列のi=5の文字はA、C[A]=1であり、Occ(A, 5) = 2 (L[0..4]の中にAが2回）なので、
 
 LF(5) = C[A] + Occ(A, 5) = 1 + 2 = 3
 
-となる(図 bw-3)。LFマッピングを用いることで、L列とF列の対応関係をソートなしで即座に求めることができる。
+となる(図9-S3)。LFマッピングを用いることで、L列とF列の対応関係をソートなしで即座に求めることができる。
 
-```{figure} images/bwt/bwt3.png
-:figwidth: 400
-
-:bwt3.png
-
-図 bw-3 LFマッピング
-```
 
 ### LFマッピングによる逆変換
 
@@ -101,12 +101,8 @@ LFマッピングの本質的な意味は、「元の文字列を1文字ずつ�
 
 このように辿っていくことで、末尾から A, T, A, G, A, T と復元できる。逆順に並べることで元の文字列TAGATA$が復元される（図 bw-4）。
 
-```{figure} images/bwt/bwt4.png
-:figwidth: 300
-
-:bwt4.png
-
-図 bw-4 LFマッピングによる逆変換と元の文字列復元
+![図9-S4](https://github.com/shujishigenobu/book-gi26/blob/main/wiki_figures/bwt4.png?raw=true)
+図9-S4 LFマッピングによる逆変換と元の文字列復元
 ```
 
 ## FM-indexによるパターン検索
@@ -149,13 +145,9 @@ ep = C[A] + Occ(A, ep) = 1 + Occ(A, 7) = 1 + 3 = 4
 
 sp < ep なのでパターン一致は存在する。ep−sp=1 なので一致は1箇所である（図 bw-5）。
 
-```{figure} images/bwt/bwt5.png
-:figwidth: 400
+![図9-S5](https://github.com/shujishigenobu/book-gi26/blob/main/wiki_figures/bwt5.png?raw=true)
+図9-S5 FM indexによるパターン検索
 
-:bwt.png
-
-図 bw-5 FM indexによるパターン検索
-```
 
 ### 接尾辞配列によるパターンの位置特定
 

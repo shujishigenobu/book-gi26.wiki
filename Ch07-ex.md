@@ -28,11 +28,11 @@ salmon index -t Athaliana_transcript_ref.fasta -i Athaliana_transcript_ref.salmo
 idx -k 31
 ```
 ```
-salmon quant -i Athaliana_transcript_ref.salmon.idx \ # salmon インデックスのファイル名
-               -l A \                                   # ライブラリタイプ（A は自動推定）
-               -r IlluminaReads/D1_R1.fastq             # 入力リード
-               -o salmon_out_D1 \                       # 出力ディレクトリ名
-               -p 2  # 並列処理に使用するCPUコア数
+salmon quant -i Athaliana_transcript_ref.salmon.idx 
+               -l A \                               
+               -r IlluminaReads/D1_R1.fastq         
+               -o salmon_out_D1 \                   
+               -p 2
 ```
 
 ### （補足）シェルスクリプトによる一括実行［p.141］

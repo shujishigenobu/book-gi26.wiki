@@ -24,8 +24,7 @@ cch7_ex/
 ## 7.5.3. Salmon による発現量推定
 
 ```
-salmon index -t Athaliana_transcript_ref.fasta -i Athaliana_transcript_ref.salmon.
-idx -k 31
+salmon index -t Athaliana_transcript_ref.fasta -i Athaliana_transcript_ref.salmon.idx -k 31
 ```
 ```
 salmon quant -i Athaliana_transcript_ref.salmon.idx 
@@ -52,7 +51,7 @@ do
         -i Athaliana_transcript_ref.salmon.idx \
         -l A \
         -r "$f" \
-        -o "salmon_${name}" \
+        -o "salmon_out_${name}" \
         > "run_salmon_${name}.log" 2>&1
 done
 ```

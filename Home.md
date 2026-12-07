@@ -8,6 +8,10 @@
 
 ## What's new!
 
+2026-12-6
+
+* 第7章の実行環境をAmazon Web Services（AWS）上にAMI（Amazon Machine Image）として公開しました（[第7章「RNA-seqデータ解析」AWS環境構築ガイド](Ch07-AWS-Setup)へ）。このAMIには、Ubuntu Linux、解析ソフトウェア、データベース、演習用入力データがあらかじめ用意されており、ユーザーは個々のソフトウェアをインストールすることなく、EC2インスタンスを起動するだけで解析環境を利用できます。
+
 2026-12-5
 
   * 第3章の実行環境をAmazon Web Services（AWS）上にAMI（Amazon Machine Image）として公開しました（[第3章:「納豆菌ゲノム解析」AWS環境構築ガイド](Ch03-AWS-Setup)へ）。このAMIには、Ubuntu Linux、解析ソフトウェア、データベース、演習用入力データがあらかじめ用意されており、ユーザーは個々のソフトウェアをインストールすることなく、EC2インスタンスを起動するだけで解析環境を利用できます。

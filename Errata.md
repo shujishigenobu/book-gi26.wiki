@@ -20,6 +20,19 @@ TACCGGGACACCTACGCGGAG <=== 訂正箇所
 >seq1
 TACCGGGACACCTACGCGGAG
 ```
+## 第3章
+
+### p.37 4つ目のコードブロック
+
+誤）
+```
+bakta-full_out/natto_genome.fna
+```
+
+正）
+```
+bakta-light_out/natto_genome.fna
+```
 
 ## 第7章
 

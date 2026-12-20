@@ -22,10 +22,10 @@
 
 | 項目 | 内容 |
 |---|---|
-| AMI名 | `book-gi26-general-lite-v1.0` |
-| AMI ID | `ami-0c374c0be099c1670` |
+| AMI名 | `book-gi26-general-lite-v1.0-261220` |
+| AMI ID | `ami-0030e3278d8cb15b5` |
 | リージョン | 東京（`ap-northeast-1`） |
-| 作成日 | 2026年12月19日 |
+| 作成日 | 2026年12月20日 |
 | OS | Ubuntu Server 24.04.5 LTS |
 | CPUアーキテクチャ | x86-64 |
 | 動作確認済みのインスタンスタイプ | `m7i-flex.large`（2 vCPU、8 GiB RAM） |

@@ -183,6 +183,13 @@ Lite版は無料利用枠や無料クレジットでの利用も想定した構�
 
 第7章の `tair.gaf` は上記GOCリリースに対応する2025年7月24日生成のファイル（TAIRおよびPANTHER由来のアノテーションを含む）であり、`tair.gaf.gmt` はこれをGMT形式に変換したものである。
 
+### 9. リリース情報・ソースコード・ライセンス
+
+(updated: 2026-12-20)
+
+- [General Environment Lite v1.0 — Release Notes](https://github.com/shujishigenobu/book-gi26/releases/tag/ami-general-lite-v1.0)
+- [AMIの技術情報・ライセンス関連資料](https://github.com/shujishigenobu/book-gi26/tree/main/ami/general-lite/v1.0)
+
 ---
 
 『ゲノムインフォマティクス入門』General Environment Lite v1.0

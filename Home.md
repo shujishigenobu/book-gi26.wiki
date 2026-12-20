@@ -7,6 +7,9 @@
 練習問題の解答と解説は2027年1月に公開予定です。
 
 ## What's new!
+2026-12-20
+
+* AWS上に汎用ゲノム解析環境（General Environment Lite v1.0）をAMIとして公開しました。本書で紹介した主要な解析ソフトウェアをあらかじめ収録しており、複数の章にわたる演習や、ご自身のデータを用いた解析に利用できます（[AWS汎用ゲノム解析環境の利用ガイドへ](https://github.com/shujishigenobu/book-gi26/wiki/Setup-AWS-General)）。
 
 2026-12-8
 
